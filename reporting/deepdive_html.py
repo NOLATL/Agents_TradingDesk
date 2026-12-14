@@ -15,12 +15,17 @@ an HTML failure never fails the dive or the weekly cycle.
 """
 
 import html as html_lib
+import os
 import re
 from pathlib import Path
 
 import markdown as md_lib
 
+from dotenv import load_dotenv
+
 from config.loader import CONFIG
+
+load_dotenv()
 
 OUT_DIR = Path(__file__).parent / "output" / "deepdive-html"
 
@@ -239,5 +244,6 @@ def publish(md_text: str, name_stem: str, *, title: str) -> str | None:
     tmp = out_dir / f".{name_stem}.html.tmp"
     tmp.write_text(render_page(md_text, title=title), encoding="utf-8")
     tmp.replace(final)  # atomic; idempotent overwrite (re-runs re-render)
-    base = str(cfg.get("url_base") or "").rstrip("/")
+    # The served URL is a private host name, so it lives in .env (DESK_REPORTS_URL_BASE), not in the repo.
+    base = str(os.environ.get("DESK_REPORTS_URL_BASE") or cfg.get("url_base") or "").rstrip("/")
     return f"{base}/{final.name}" if base else None

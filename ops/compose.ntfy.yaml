@@ -1,5 +1,5 @@
 # Self-hosted ntfy (alerts relay) — tailnet-only via tailscale serve.
-#   docker compose -f ops/compose.ntfy.yaml -p ntfy up -d
+#   docker compose --env-file .env -f ops/compose.ntfy.yaml -p ntfy up -d
 #   tailscale serve --bg --https=8444 http://127.0.0.1:2586
 # Phone subscribes to the SAME topic on https://YOUR-HOST.YOUR-TAILNET.ts.net:8444.
 # upstream-base-url keeps iOS instant push working (only a poll signal transits
@@ -9,7 +9,7 @@ services:
     image: binwiederhier/ntfy
     command: serve
     environment:
-      NTFY_BASE_URL: https://YOUR-HOST.YOUR-TAILNET.ts.net:8444
+      NTFY_BASE_URL: ${NTFY_BASE_URL}   # from the repo .env (private host name)
       NTFY_BEHIND_PROXY: "true"
       NTFY_CACHE_FILE: /var/cache/ntfy/cache.db
       NTFY_CACHE_DURATION: 24h

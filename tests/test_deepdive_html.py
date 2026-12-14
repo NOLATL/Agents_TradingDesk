@@ -1,7 +1,15 @@
 """HTML companion renderer — pure text-in/HTML-out; publish() writes into
 a tmp dir via config override. Network-free."""
 
+import pytest
+
 from reporting import deepdive_html as dh
+
+
+@pytest.fixture(autouse=True)
+def _no_env_url_base(monkeypatch):
+    # The live URL comes from .env (DESK_REPORTS_URL_BASE) and overrides config; these tests drive config.
+    monkeypatch.delenv("DESK_REPORTS_URL_BASE", raising=False)
 
 SAMPLE = """# Deep dive 2026-W32: test-theme: AAA, BBB
 

@@ -17,7 +17,9 @@ from config.loader import CONFIG
 
 load_dotenv()
 
-NTFY_BASE = CONFIG.get("stage3", {}).get("alerts", {}).get("base_url", "https://ntfy.sh")
+# The self-hosted relay's URL is a private host name, so it lives in .env (NTFY_BASE_URL), not in the repo.
+NTFY_BASE = (os.environ.get("NTFY_BASE_URL")
+             or CONFIG.get("stage3", {}).get("alerts", {}).get("base_url") or "https://ntfy.sh")
 
 
 def notify(title: str, message: str, priority: str = "default", tags: str = "",
