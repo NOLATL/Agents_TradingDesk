@@ -1,6 +1,6 @@
 # STAGE 2 KICKOFF — Deterministic Portfolio Laboratory
 
-*Work order for Claude Code. Re-read `CLAUDE.md` and `docs/trading-desk-spec-v5.md` first. Stage 1 is complete and human-reviewed at Gate A; this builds on it. Repo root: `/home/jared/projects/Agents_TradingDesk`. Tooling: **uv**. Time-box: 5 weeks. This stage ends at **Gate B** (simulation integrity, incl. the ledger-determinism replay test), then stops for human review — it does NOT roll into Stage 3.*
+*Work order for Claude Code. Re-read `CLAUDE.md` and `docs/trading-desk-spec-v5.md` first. Stage 1 is complete and human-reviewed at Gate A; this builds on it. Repo root: `~/projects/Agents_TradingDesk`. Tooling: **uv**. Time-box: 5 weeks. This stage ends at **Gate B** (simulation integrity, incl. the ledger-determinism replay test), then stops for human review — it does NOT roll into Stage 3.*
 
 ---
 

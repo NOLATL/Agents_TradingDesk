@@ -44,7 +44,7 @@ from schemas.enums import AgentRole, ThemeSource
 from schemas.models import Experiment, Theme
 
 EDGAR_FTS_URL = "https://efts.sec.gov/LATEST/search-index"
-EDGAR_UA = "AgentsTradingDesk research jaredcarollo+ai@proton.me"
+EDGAR_UA = "AgentsTradingDesk research jared@jaredcarollo.com"
 
 SCOUT_SYSTEM = """You are a research-concept scout for a thematic trading desk. Your job is to spot
 the SINGLE strongest forming theme of the day — a pattern visible across news flow, SEC

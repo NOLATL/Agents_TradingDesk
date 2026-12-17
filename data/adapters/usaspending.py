@@ -16,7 +16,7 @@ from data.db import connect
 from schemas.models import Document
 
 API_URL = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
-USER_AGENT = "AgentsTradingDesk research jaredcarollo+ai@proton.me"
+USER_AGENT = "AgentsTradingDesk research jared@jaredcarollo.com"
 LICENSE_NOTE = "USAspending.gov public federal spending data"
 FIELDS = ["Award ID", "Recipient Name", "Award Amount", "Awarding Agency",
           "Awarding Sub Agency", "Start Date", "Description", "NAICS"]

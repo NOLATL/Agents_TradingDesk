@@ -116,8 +116,8 @@ Confirm at Stage 0 and record actuals in `docs/DECISIONS.md`:
 - Host: `framework` (Ubuntu 26.04), reached over Tailscale SSH.
 - Postgres: installed via apt during setup. **Decide and record** whether the project uses that system Postgres or a Docker-Compose Postgres container; the spec assumes Compose for portability — confirm before wiring connection strings.
 - Docker + Docker Compose v2 present; user in `docker` group.
-- `ufw` is active with SSH/3389/Samba allow-rules. Any service that must be reachable from another host needs an allow rule; localhost-bound Compose services do not.
-- Obsidian vault path: `/home/jared/obsidian-brain` (confirmed Stage 0); desk output goes to `TradingDesk/` at vault root. The vault is covered by Obsidian sync — reports and notes mirrored there are offsite-replicated by that mechanism (decision packets live DB-only in `documents`, covered by the nightly pg_dump).
+- A host firewall is active. Any service that must be reachable from another host needs an allow rule; services bound only to the local machine do not.
+- Obsidian vault path: `~/obsidian-brain` (confirmed Stage 0); desk output goes to `TradingDesk/` at vault root. The vault is covered by Obsidian sync — reports and notes mirrored there are offsite-replicated by that mechanism (decision packets live DB-only in `documents`, covered by the nightly pg_dump).
 - Offsite DB backup: **Google Drive via `rclone`** (replaced the original Cloudflare R2/restic plan — see `docs/DECISIONS.md` and `docs/STAGE_2_KICKOFF.md`). Nightly `pg_dump | gzip` to a local dir on the 1TB card, then `rclone copy` of the sealed dump to the Drive remote; never live-sync the data dir. rclone config/token stays outside any LLM context. Code is covered by a private GitHub remote.
 
 ---

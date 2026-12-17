@@ -1,6 +1,6 @@
 # STAGE 3 KICKOFF — Forward Paper Workflow
 
-*Work order for Claude Code. Re-read `CLAUDE.md` and `docs/trading-desk-spec-v5.md` first. Stage 2 is complete and human-reviewed at Gate B; this connects the two halves. Repo root: `/home/jared/projects/Agents_TradingDesk`. Tooling: **uv**. Time-box: 12 weeks minimum — **this stage IS the experiment.** It ends at **Gate C** (operational integrity) and then **Gate D** (research value — the go/no-go). Unlike prior stages, most of the 12 weeks is the desk *running*, not code being written.*
+*Work order for Claude Code. Re-read `CLAUDE.md` and `docs/trading-desk-spec-v5.md` first. Stage 2 is complete and human-reviewed at Gate B; this connects the two halves. Repo root: `~/projects/Agents_TradingDesk`. Tooling: **uv**. Time-box: 12 weeks minimum — **this stage IS the experiment.** It ends at **Gate C** (operational integrity) and then **Gate D** (research value — the go/no-go). Unlike prior stages, most of the 12 weeks is the desk *running*, not code being written.*
 
 ---
 

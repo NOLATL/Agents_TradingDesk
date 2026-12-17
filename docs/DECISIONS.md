@@ -9,15 +9,15 @@ Decision log: tooling, environment actuals, rationale. Append-only; newest at th
 | Host `framework`, Ubuntu 26.04, Tailscale SSH | Confirmed: `framework`, Ubuntu 26.04 LTS | — |
 | Postgres via apt; decide system vs. Compose | System Postgres **18.4 installed and running** (apt) | **Decision: Docker Compose Postgres** for this project (human-confirmed). Pinned version, isolated from other projects' system DB, localhost-bound so no ufw rule needed. System Postgres left untouched. |
 | Docker + Compose v2, user in `docker` group | Confirmed: Docker 29.1.3, Compose v2.40.3, user in group | — |
-| ufw active, SSH/3389/Samba rules | Not re-verified this stage; no reachable service is created in Stage 0 (scratch Postgres binds localhost) | Re-verify at Stage 1 when services appear |
-| Obsidian vault path: confirm | **`/home/jared/obsidian-brain`** (contains Economics/, synced) | Recorded; nothing is written to the vault in Stage 0 |
+| ufw active, existing allow-rules | Not re-verified this stage; no reachable service is created in Stage 0 (scratch Postgres binds localhost) | Re-verify at Stage 1 when services appear |
+| Obsidian vault path: confirm | **`~/obsidian-brain`** (contains Economics/, synced) | Recorded; nothing is written to the vault in Stage 0 |
 | Python version | **3.14.4** (system CPython; used as the uv project interpreter) | — |
 | Ollama models | `qwen3:30b-a3b` and `qwen3-coder:30b` present locally | Tags pinned in EXPERIMENT_REGISTRY.md; unused in Stage 0 |
 | Cloudflare R2 / restic backup | Not verified this stage; nothing to back up yet | Verify at Stage 1 when the database holds data |
 
 ## 2026-07-17 — Repo location
 
-Kickoff sketches a `trading-desk/` directory; docs already lived in `/home/jared/projects/Agents_TradingDesk/docs`. **Decision (human-confirmed): build in-place in `Agents_TradingDesk`**, matching the machine's `Agents_*` project convention. `git init` performed here; `CLAUDE.md` moved to repo root per the kickoff layout.
+Kickoff sketches a `trading-desk/` directory; docs already lived in `~/projects/Agents_TradingDesk/docs`. **Decision (human-confirmed): build in-place in `Agents_TradingDesk`**, matching the machine's `Agents_*` project convention. `git init` performed here; `CLAUDE.md` moved to repo root per the kickoff layout.
 
 ## 2026-07-17 — Python tooling: uv
 
@@ -803,7 +803,7 @@ along daily briefing delivery."
   publishes the companion and pushes "Deep dive ready" with tap-to-open
   (best-effort — an HTML/push failure never fails the dive or weekly
   cycle). ONE-TIME manual step (needs root): `sudo tailscale serve --bg
-  --set-path=/desk-reports /home/jared/projects/Agents_TradingDesk/reporting/output/deepdive-html`.
+  --set-path=/desk-reports ~/projects/Agents_TradingDesk/reporting/output/deepdive-html`.
 - Not feasible from Schwab (recorded so nobody hunts): analyst
   consensus/estimates/surprises/next-earnings (no endpoint), EV/EBITDA
   & DCF (no debt/cash/EBITDA line items), 5y seasonality (history

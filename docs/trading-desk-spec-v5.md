@@ -328,7 +328,7 @@ Docker Compose (Postgres + services); systemd timers for daily ingestion, weekly
 
 **Idempotency is a requirement, not a nicety:** every timer-driven job must be safe to run twice.
 
-**ufw note:** the Framework runs ufw with SSH/3389/Samba allow-rules staged. Any new service that must be reachable (Postgres from another host, a dashboard port) needs a corresponding ufw allow rule — services bound to localhost for same-box Docker networking do not.
+**ufw note:** the host runs a firewall. Any new service that must be reachable (Postgres from another host, a dashboard port) needs a corresponding ufw allow rule — services bound to localhost for same-box Docker networking do not.
 
 ---
 

@@ -1,6 +1,6 @@
 # STAGE 1 KICKOFF — Evidence Vertical Slice
 
-*Work order for Claude Code. Re-read `CLAUDE.md` and `docs/trading-desk-spec-v5.md` first. Stage 0 is complete and human-reviewed; this builds on it. Repo root: `/home/jared/projects/Agents_TradingDesk`. Tooling: **uv** (`uv add` / `uv run`). Time-box: 6 weeks. This stage ends at **Gate A**, then stops for human review — it does NOT roll into Stage 2 (the simulator).*
+*Work order for Claude Code. Re-read `CLAUDE.md` and `docs/trading-desk-spec-v5.md` first. Stage 0 is complete and human-reviewed; this builds on it. Repo root: `~/projects/Agents_TradingDesk`. Tooling: **uv** (`uv add` / `uv run`). Time-box: 6 weeks. This stage ends at **Gate A**, then stops for human review — it does NOT roll into Stage 2 (the simulator).*
 
 ---
 
@@ -62,7 +62,7 @@ Implement as ordinary functions/classes passing typed state. Each writes schema-
 - **Report Assembler** — renders the validated objects into the markdown decision packet. Adds no new claims.
 
 ### 6. The decision packet (the stage's tangible output)
-One markdown file per run, written to `reporting/output/` and mirrored into the Obsidian vault at `/home/jared/obsidian-brain/` (confirm the exact subfolder with the human; the vault has an `Economics/` tree — likely a sibling `TradingDesk/` folder). It contains: the thesis, the causal chain, the ranked basket **with every exposure number citation-or-function traced**, the forecasts, the valuation check, the four exit criteria, the reviewer's challenges and do-nothing case, and a provenance appendix where **every assertion resolves to a citation or a named function+version**. No sizing, no orders.
+One markdown file per run, written to `reporting/output/` and mirrored into the Obsidian vault at `~/obsidian-brain/` (confirm the exact subfolder with the human; the vault has an `Economics/` tree — likely a sibling `TradingDesk/` folder). It contains: the thesis, the causal chain, the ranked basket **with every exposure number citation-or-function traced**, the forecasts, the valuation check, the four exit criteria, the reviewer's challenges and do-nothing case, and a provenance appendix where **every assertion resolves to a citation or a named function+version**. No sizing, no orders.
 
 ---
 
